@@ -139,6 +139,7 @@ module ibex_core import ibex_pkg::*; #(
   input logic redundancy_sel_wb_reg,
   input logic redundancy_sel_rf_reg,     
   input logic redundancy_sel_icache_reg, 
+  input logic redundancy_sel_csr_reg,
 
   // RISC-V Formal Interface
   // Does not comply with the coding standards of _i/_o suffixes, but follows
@@ -1967,8 +1968,8 @@ module ibex_core import ibex_pkg::*; #(
       .select(redundancy_sel_if_reg)
     );
 
-    redundancy_mux #(.WIDTH(32)) if_busy_red_mux_reg (
-      .operand_a(if_busy_primary_reg_a),
+    redundancy_mux #(.WIDTH(1)) if_busy_red_mux_reg (
+      .operand_a(if_busy_reg_a),
       .operand_b(if_busy_reg_b),
       .result(if_busy),
       .select(redundancy_sel_if_reg)
@@ -5546,7 +5547,7 @@ module ibex_core import ibex_pkg::*; #(
   redundancy_mux #(.WIDTH(32)) crash_dump_mtval_red_mux_reg (
     .operand_a(crash_dump_mtval_reg_a),
     .operand_b(crash_dump_mtval_reg_b),
-    .result(crash_dump_o.mtval),
+    .result(crash_dump_mtval),
     .select(redundancy_sel_csr_reg)
   );
 
